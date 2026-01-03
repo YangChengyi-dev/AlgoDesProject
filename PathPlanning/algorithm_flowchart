@@ -1,0 +1,51 @@
+// Logistics Planner Algorithm Flowchart
+digraph {
+	rankdir=LR size=10
+	Start [label=Start fillcolor=lightgrey shape=oval style=filled]
+	LoadData [label="Load CSV Data
+Build Graph" shape=box]
+	Init [label="Initialize:
+all_paths = []
+path = []" shape=box]
+	CallDFS [label="Call _dfs_backtrack(Start, End)" shape=box]
+	EnterDFS [label="Enter _dfs_backtrack" shape=ellipse]
+	AddNode [label="Add Current Node to Path
+(Make Choice)" shape=box]
+	CheckEnd [label="Current Node == Target?" shape=diamond]
+	SavePath [label="Save Copy of Path to all_paths" shape=box]
+	IterNeighbors [label="For each Neighbor of Current Node" shape=hexagon]
+	CheckCycle [label="Neighbor in Path?" shape=diamond]
+	Recurse [label="Recursive Call:
+_dfs_backtrack(Neighbor)" shape=box]
+	Backtrack [label="Remove Current Node from Path
+(Undo Choice/Backtrack)" shape=box]
+	Return [label="Return to Previous Caller" shape=ellipse]
+	CalcMetrics [label="Calculate Metrics for all paths
+(Cost, Time, Reliability)" shape=box]
+	Filter [label="Filter Paths:
+Reliability >= 0.80?" shape=diamond]
+	Sort [label="Sort Valid Paths by Cost" shape=box]
+	Output [label="Output Optimal Path" shape=parallelogram]
+	End [label=End fillcolor=lightgrey shape=oval style=filled]
+	Start -> LoadData
+	LoadData -> Init
+	Init -> CallDFS
+	CallDFS -> EnterDFS
+	EnterDFS -> AddNode
+	AddNode -> CheckEnd
+	CheckEnd -> SavePath [label=Yes]
+	SavePath -> Backtrack
+	CheckEnd -> IterNeighbors [label=No]
+	IterNeighbors -> CheckCycle
+	CheckCycle -> Recurse [label="No (Safe)"]
+	Recurse -> EnterDFS
+	CheckCycle -> IterNeighbors [label="Yes (Cycle)"]
+	IterNeighbors -> Backtrack [label="No more neighbors"]
+	Backtrack -> Return
+	Return -> CalcMetrics [label="Initial Call Returns"]
+	CalcMetrics -> Filter
+	Filter -> Sort [label=Yes]
+	Filter -> Output [label="No Valid Paths?"]
+	Sort -> Output
+	Output -> End
+}

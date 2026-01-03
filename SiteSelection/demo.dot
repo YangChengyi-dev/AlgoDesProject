@@ -1,0 +1,40 @@
+
+digraph AlgorithmFlow {
+    rankdir=TD;
+    node [shape=rectangle, style=filled, fillcolor=lightblue];
+    
+    start [label="Start", shape=ellipse, fillcolor=white];
+    init [label="Program Initialization (main)"];
+    load [label="Load Test Data (load_test_data)"];
+    loadFail [label="Load Failed → Prompt Error and Exit", fillcolor=lightcoral];
+    loadSucc [label="Load Succeeded → Display Interactive Menu"];
+    userChoose [label="User Select Operation"];
+    runCase [label="Select Single Case/Run All Cases → Call run_case"];
+    initSolver [label="Initialize Solver (DistributionCenterSolver.__init__)"];
+    preCompute [label="Precompute Interval Costs (_precompute_interval_costs)"];
+    solve [label="Execute Solution (solve)"];
+    initDp [label="Initialize dp and parent Arrays"];
+    fillBase [label="Fill Base Case (j=1)"];
+    iterDp [label="Iterative Calculation of dp States (j=2 to k)"];
+    calcTotal [label="Calculate Total Cost and Determine Optimal End Node"];
+    backtrack [label="Backtrack parent Array to Get Location Plan"];
+    output [label="Output Case Results (Cost, Number of Locations, Positions, etc.)"];
+    exit [label="Select Exit → End Program", shape=ellipse, fillcolor=white];
+    
+    start -> init;
+    init -> load;
+    load -> loadFail;
+    load -> loadSucc;
+    loadSucc -> userChoose;
+    userChoose -> runCase;
+    userChoose -> exit;
+    runCase -> initSolver;
+    initSolver -> preCompute;
+    preCompute -> solve;
+    solve -> initDp;
+    initDp -> fillBase;
+    fillBase -> iterDp;
+    iterDp -> calcTotal;
+    calcTotal -> backtrack;
+    backtrack -> output;
+}
